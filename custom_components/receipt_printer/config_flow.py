@@ -19,8 +19,8 @@ from .const import (
     CONF_COLUMNS_FONT_B,
     CONF_IMAGE_MAX_WIDTH,
     CONF_PRINTER_IP,
-    CONF_PRINTER_PORT,
     CONF_PRINTER_NAME,
+    CONF_PRINTER_PORT,
     DOMAIN,
     LOGGER,
 )
@@ -49,6 +49,7 @@ class ReceiptPrinterFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             try:
                 await self._test_connection(
                     host=user_input[CONF_PRINTER_IP],
+                    port=int(user_input[CONF_PRINTER_PORT]),
                 )
             except ReceiptPrinterApiClientCommunicationError as exception:
                 LOGGER.error(exception)
@@ -87,14 +88,14 @@ class ReceiptPrinterFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                             type=selector.TextSelectorType.TEXT,
                         ),
                     ),
-                    vol.Required{
+                    vol.Required(
                         CONF_PRINTER_PORT,
                         default=(user_input or {}).get(CONF_PRINTER_PORT, 9100),
                     ): selector.NumberSelector(
-                            selector.NumberSelectorConfig(
-                                min=1,
-                                mmax=9999,
-                                mode=selector.NumberSelectorMode.BOX,
+                        selector.NumberSelectorConfig(
+                            min=1,
+                            max=65535,
+                            mode=selector.NumberSelectorMode.BOX,
                         ),
                     ),
                     vol.Optional(
@@ -132,9 +133,9 @@ class ReceiptPrinterFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             errors=_errors,
         )
 
-    async def _test_connection(self, host: str) -> None:
+    async def _test_connection(self, host: str, port: int) -> None:
         """Validate we can connect to the printer."""
-        client = ReceiptPrinterApiClient(host=host)
+        client = ReceiptPrinterApiClient(host=host, port=port)
         await client.async_test_connection()
 
 

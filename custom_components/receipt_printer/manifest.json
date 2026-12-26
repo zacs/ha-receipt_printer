@@ -10,9 +10,7 @@
   "issue_tracker": "https://github.com/zacs/ha-receipt_printer/issues",
   "requirements": [
     "python-escpos==3.0",
-    "aiohttp",
-    "getmac",
-    "Pillow"
+    "getmac"
   ],
   "version": "0.2.7"
 }

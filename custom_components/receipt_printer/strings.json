@@ -6,12 +6,13 @@
                 "data": {
                     "printer_name": "Printer Name",
                     "printer_ip": "Printer IP Address",
-                    "printer_port":"Port",
+                    "printer_port": "Printer Port",
                     "columns_font_a": "Columns (Font A)",
                     "columns_font_b": "Columns (Font B)",
                     "image_max_width": "Image Max Width (pixels)"
                 },
                 "data_description": {
+                    "printer_port": "Network port the printer listens on (default: 9100)",
                     "columns_font_a": "Number of text columns for font A (default: 42 for TM-T88V)",
                     "columns_font_b": "Number of text columns for font B (default: 56 for TM-T88V)",
                     "image_max_width": "Maximum image width in pixels (default: 512 for TM-T88V)"
@@ -19,7 +20,7 @@
             }
         },
         "error": {
-            "connection": "Unable to connect to the printer. Please check the IP address and ensure the printer is powered on and connected to your network.",
+            "connection": "Unable to connect to the printer. Please check the IP address and port, and ensure the printer is powered on and connected to your network.",
             "unknown": "An unknown error occurred."
         },
         "abort": {

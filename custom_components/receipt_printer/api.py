@@ -32,6 +32,7 @@ class ReceiptPrinterApiClient:
     def __init__(
         self,
         host: str,
+        port: int = 9100,
         columns_font_a: int = 42,
         columns_font_b: int = 56,
         image_max_width: int = 512,
@@ -39,6 +40,7 @@ class ReceiptPrinterApiClient:
         """Initialize the Receipt Printer API Client."""
         self._host = host
         self._printer: Network | None = None
+        self._port = port
         self._columns_font_a = columns_font_a
         self._columns_font_b = columns_font_b
         self._image_max_width = image_max_width
@@ -46,10 +48,10 @@ class ReceiptPrinterApiClient:
     def _get_printer(self) -> Network:
         """Get or create printer instance."""
         if self._printer is None:
+            self._printer = Network(self._host, port=self._port, timeout=10)
             # Use a shorter timeout (10s) than the default (60s) so status
             # checks don't exceed the sensor update interval when the
             # printer is in a bad state (e.g. out of paper).
-            self._printer = Network(self._host, timeout=10)
         return self._printer
 
     async def async_connect(self) -> None:

@@ -207,9 +207,11 @@ class ReceiptPrinterApiClient:
             for line in text.split("\n"):
                 if line:
                     printer.block_text(line, font=font, columns=columns)
-                else:
-                    # Empty line - print a newline
-                    printer.text("\n")
+                # block_text doesn't terminate the line. Always end it so that
+                # newlines are preserved and nothing is left in the print
+                # buffer: Epson printers can reject a raster image that
+                # starts mid-line and print its data as text instead.
+                printer.text("\n")
         else:
             # Use regular text without wrapping
             printer.text(text + "\n")

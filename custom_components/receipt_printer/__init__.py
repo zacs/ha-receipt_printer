@@ -22,6 +22,7 @@ from .const import (
     CONF_COLUMNS_FONT_B,
     CONF_IMAGE_MAX_WIDTH,
     CONF_PRINTER_IP,
+    CONF_PRINTER_PORT,
     DOMAIN,
     SERVICE_PRINT_IMAGE,
     SERVICE_PRINT_QR,
@@ -95,8 +96,11 @@ async def async_setup_entry(
 
     client = ReceiptPrinterApiClient(
         host=entry.data[CONF_PRINTER_IP],
-        columns_font_a=columns_font_a,
-        columns_font_b=columns_font_b,
+        # Number selectors return floats, and entries created before the port
+        # was configurable don't have one.
+        port=int(entry.data.get(CONF_PRINTER_PORT, 9100)),
+        columns_font_a=int(columns_font_a),
+        columns_font_b=int(columns_font_b),
         image_max_width=image_max_width,
     )
 

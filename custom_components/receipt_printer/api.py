@@ -121,7 +121,7 @@ class ReceiptPrinterApiClient:
         # Use a fresh connection for status checks since a persistent
         # connection can become stale (especially if the printer has
         # been in an error state).
-        printer = Network(self._host, timeout=10)
+        printer = Network(self._host, port=self._port, timeout=10)
         try:
             printer.open()
             is_online = printer.is_online()
